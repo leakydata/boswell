@@ -1,8 +1,10 @@
 # Boswell
 
-**An open, fully-local wearable that listens, transcribes, knows who is speaking, and acts on what it hears.**
+**An open wearable that listens, transcribes, knows who is speaking, and acts on what it hears.**
 
-No cloud. No account. No audio ever leaves your machine.
+Transcription and conversation review run locally by default. See
+[Privacy and consent](#privacy-and-consent) for what gets shared if you choose
+a hosted service.
 
 **You do not have to build the hardware.** An [Omi](https://github.com/BasedHardware/omi)
 CV 1 works as a Boswell recorder on its own — pair it on the Device page and
@@ -72,9 +74,8 @@ The expensive part is the segmenting and the clustering, not the embedding. So
 the turn-taking can be bought and the identity kept.
 
 If a service is unreachable or refuses the key, the clip falls back to the
-local models rather than being lost. Audio is only sent when one of these is
-switched on; it is the one part of this project where anything leaves the
-machine.
+local models rather than being lost. Audio is sent to a transcription provider
+only when you select one. [Conversation review](#who-does-the-thinking) is a separate choice.
 
 ### Who does the thinking
 
@@ -1045,8 +1046,11 @@ has room, charge through an external charger rather than the on-board one.
 Boswell records conversations continuously. That is the point, and it carries
 real responsibility.
 
-- **All processing is local.** Audio, transcripts, and voiceprints never leave
-  your machine. There is no telemetry and no account.
+- **Transcription and conversation review are local by default.** Choosing
+  [OpenAI or Deepgram for transcription](#transcribing-somewhere-else) sends
+  the audio clip to that provider. Choosing a [hosted model for conversation
+  review](#who-does-the-thinking) sends transcript text to that provider.
+  Boswell creates voiceprints on your machine in all three transcription modes.
 - **Recording other people is regulated.** Many US states and most of the EU
   require the consent of *all* parties. Laws vary by jurisdiction and this is
   not legal advice — know the rules where you are.
